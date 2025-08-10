@@ -15,7 +15,6 @@ export default function HeartWithStar({ index }: HeartWithStarProps) {
   const bounceAnim = useRef(new Animated.Value(1)).current;
   const starBounceAnim = useRef(new Animated.Value(1)).current;
   const starSlideAnim = useRef(new Animated.Value(-8)).current;
-  const heartShakeAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
     if (isFilled && !isStarVisible) {
@@ -79,42 +78,6 @@ export default function HeartWithStar({ index }: HeartWithStarProps) {
     if (lastTapRef.current && (now - lastTapRef.current) < DOUBLE_PRESS_DELAY) {
       const newFilledState = !isFilled;
       setIsFilled(newFilledState);
-      
-      if (!newFilledState) {
-        Animated.sequence([
-          Animated.timing(heartShakeAnim, {
-            toValue: -8,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-          Animated.timing(heartShakeAnim, {
-            toValue: 8,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-          Animated.timing(heartShakeAnim, {
-            toValue: -6,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-          Animated.timing(heartShakeAnim, {
-            toValue: 6,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-          Animated.timing(heartShakeAnim, {
-            toValue: -3,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-          Animated.timing(heartShakeAnim, {
-            toValue: 0,
-            duration: 80,
-            useNativeDriver: true,
-          }),
-        ]).start();
-      }
-      
       lastTapRef.current = 0;
     } else {
       if (!isFilled) {
@@ -196,8 +159,7 @@ export default function HeartWithStar({ index }: HeartWithStarProps) {
         <View style={styles.heartContainer}>
           <Animated.View style={{ 
             transform: [
-              { scale: bounceAnim },
-              { translateX: heartShakeAnim }
+              { scale: bounceAnim }
             ] 
           }}>
             <Svg
@@ -262,9 +224,12 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     marginVertical: 6,
+    position: 'relative',
   },
   heartContainer: {
     position: 'relative',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   heart: {
     marginVertical: 6,
@@ -277,7 +242,9 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   starContainer: {
-    marginRight: 6,
+    position: 'absolute',
+    left: -58,
+    top: 0,
     alignItems: 'center',
   },
   starLabel: {
